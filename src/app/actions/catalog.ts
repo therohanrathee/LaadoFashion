@@ -2,7 +2,7 @@
 
 import { createClient } from '@/lib/supabase/server'
 
-export type CatalogCategory = 'Women' | 'Men' | 'Jutti'
+export type CatalogCategory = 'Women' | 'Jutti'
 
 export interface CatalogItem {
   id: string
@@ -22,11 +22,15 @@ export interface CatalogAddon {
   catalogItemId: string | null
 }
 
-export async function fetchCatalogItems(): Promise<CatalogItem[]> {
+export async function fetchWomensCatalog(): Promise<CatalogItem[]> {
   const supabase = await createClient()
   const { data, error } = await supabase
     .from('catalog_items')
-    .select('*')
+    .select('id, name, base_price, original_price, image_url, category, is_active')
+    .eq('category', 'Women')
+    .eq('is_active', true)
+    // Older juttis were filed under Women. They have their own carousel.
+    .not('name', 'ilike', '%jutti%')
     .order('name', { ascending: true })
 
   if (error || !data) return []

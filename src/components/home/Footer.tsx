@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import SplitBookButton from '@/components/ui/SplitBookButton'
 
 export default function Footer() {
   return (
@@ -9,8 +10,8 @@ export default function Footer() {
           <div className="md:col-span-2">
             <div className="text-2xl font-serif font-bold text-white mb-4">Laado Fashion & Boutique</div>
             <p className="text-sm leading-relaxed max-w-sm">
-              Where tradition meets elegance. Custom men's and women's wear stitched to perfection, 
-              measured at your home in Gurugram, and delivered to your doorstep.
+              We specialise in women&apos;s tailoring in Gurugram, with home measurements,
+              fabric pickup and doorstep delivery.
             </p>
           </div>
 
@@ -45,14 +46,12 @@ export default function Footer() {
           <div>
             <h4 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">Our Services</h4>
             <ul className="space-y-2 text-sm text-white/50 leading-relaxed">
-              <li>All Types of Ladies Suits</li>
-              <li>Suit & Tailoring Services</li>
-              <li>Custom-made clothing</li>
-              <li>Alterations & Fixes</li>
-              <li>Blouse alterations</li>
-              <li>Trouser alterations</li>
-              <li>Wedding dress alterations</li>
-              <li>Women's clothing alterations</li>
+              <li>Blouse stitching</li>
+              <li>Salwar suits &amp; kurtas</li>
+              <li>Anarkali suits</li>
+              <li>Bridal lehengas</li>
+              <li>Western dresses</li>
+              <li>Women&apos;s clothing alterations</li>
             </ul>
           </div>
 
@@ -60,7 +59,9 @@ export default function Footer() {
           <div>
             <h4 className="text-white text-sm font-semibold uppercase tracking-wider mb-4">Quick Links</h4>
             <div className="space-y-3">
-              <Link href="#" className="block text-sm hover:text-[#C5A55A] transition-colors">Book a Measurement</Link>
+              <SplitBookButton defaultText="Book a Measurement" className="block text-sm hover:text-[#C5A55A] transition-colors" />
+              <Link href="/womens" className="block text-sm hover:text-[#C5A55A] transition-colors">Women&apos;s Tailoring</Link>
+              <Link href="/rate-list" className="block text-sm hover:text-[#C5A55A] transition-colors">Stitching Rate List</Link>
               <Link href="/track" className="block text-sm hover:text-[#C5A55A] transition-colors">Track Your Order</Link>
               <Link href="/login" className="block text-sm hover:text-gray-400 transition-colors mt-6 text-white/30">Employee Login</Link>
             </div>

@@ -1,7 +1,6 @@
 'use client'
 
 import { useEnquiry, InterestedItem } from '@/context/EnquiryContext'
-import { motion, AnimatePresence } from 'framer-motion'
 
 interface EnquireButtonProps {
   item: InterestedItem
@@ -21,6 +20,7 @@ export default function EnquireButton({ item, className = '', children }: Enquir
   return (
     <button 
       onClick={handleClick}
+      aria-label={`Enquire about ${item.name}`}
       className={className}
     >
       {children || 'Enquire Now'}

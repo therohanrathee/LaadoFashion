@@ -37,23 +37,19 @@ export default function Navbar() {
         </div>
 
         {/* Mobile Center Links (Hidden on Desktop) */}
-        <div className="md:hidden flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap flex-grow mx-1 shrink min-w-0">
-          <Link href="/rate-list" className="text-[9px] sm:text-[11px] font-bold tracking-wider text-gray-800 dark:text-gray-200 hover:text-[#E91E63] dark:hover:text-[#E91E63] transition-colors uppercase truncate">
+        <div className="lg:hidden flex items-center justify-center gap-1.5 sm:gap-2 whitespace-nowrap flex-grow mx-1 shrink min-w-0">
+          <Link href="/rate-list" className="text-[10px] sm:text-xs font-bold tracking-wider text-gray-800 dark:text-gray-200 hover:text-[#E91E63] dark:hover:text-[#E91E63] transition-colors uppercase truncate">
             Rate List
           </Link>
-          <span className="text-gray-300 dark:text-gray-600 text-[10px] shrink-0">|</span>
-          <Link href="/womens" className="text-[9px] sm:text-[11px] font-bold tracking-wider text-gray-800 dark:text-gray-200 hover:text-[#E91E63] dark:hover:text-[#E91E63] transition-colors uppercase truncate">
-            Women&apos;s
-          </Link>
-          <span className="text-gray-300 dark:text-gray-600 text-[10px] shrink-0">|</span>
-          <Link href="/mens" className="text-[9px] sm:text-[11px] font-bold tracking-wider text-gray-800 dark:text-gray-200 hover:text-[#E91E63] dark:hover:text-[#E91E63] transition-colors uppercase truncate">
-            Men&apos;s
+          <span className="hidden min-[380px]:block text-gray-300 dark:text-gray-600 text-[10px] shrink-0">|</span>
+          <Link href="/womens" className="hidden min-[380px]:block text-[10px] sm:text-xs font-bold tracking-wider text-gray-800 dark:text-gray-200 hover:text-[#E91E63] dark:hover:text-[#E91E63] transition-colors uppercase truncate">
+            Collection
           </Link>
         </div>
 
         {/* Right Navigation */}
         <div className="flex items-center gap-2 sm:gap-4 md:gap-5 flex-none justify-end">
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5">
             {/* Desktop Navigation Links */}
             <div className="flex items-center gap-4 whitespace-nowrap mr-2">
               <Link href="/rate-list" className="text-sm font-semibold tracking-wider text-gray-800 dark:text-gray-200 hover:text-[#E91E63] dark:hover:text-[#E91E63] transition-colors uppercase">
@@ -61,11 +57,7 @@ export default function Navbar() {
               </Link>
               <span className="text-gray-300 dark:text-gray-600 text-sm">|</span>
               <Link href="/womens" className="text-sm font-semibold tracking-wider text-gray-800 dark:text-gray-200 hover:text-[#E91E63] dark:hover:text-[#E91E63] transition-colors uppercase">
-                Women&apos;s
-              </Link>
-              <span className="text-gray-300 dark:text-gray-600 text-sm">|</span>
-              <Link href="/mens" className="text-sm font-semibold tracking-wider text-gray-800 dark:text-gray-200 hover:text-[#E91E63] dark:hover:text-[#E91E63] transition-colors uppercase">
-                Men&apos;s
+                Women&apos;s Tailoring
               </Link>
               <span className="text-gray-300 dark:text-gray-600 text-sm">|</span>
               <Link href="/bulk-order" className="text-sm font-semibold tracking-wider text-gray-800 dark:text-gray-200 hover:text-[#E91E63] dark:hover:text-[#E91E63] transition-colors uppercase">
@@ -91,7 +83,7 @@ export default function Navbar() {
           {/* Hamburger Menu Icon */}
           <button 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-gray-900 dark:text-white focus:outline-none p-1 ml-1"
+            className="lg:hidden text-gray-900 dark:text-white focus:outline-none p-1 ml-1"
             aria-label="Toggle mobile menu"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -114,7 +106,7 @@ export default function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-white dark:bg-[#0a0a0a] border-b border-gray-100 dark:border-white/10 shadow-lg px-6 py-4 flex flex-col gap-4">
+        <div className="lg:hidden absolute top-full left-0 w-full bg-white dark:bg-[#0a0a0a] border-b border-gray-100 dark:border-white/10 shadow-lg px-6 py-4 flex flex-col gap-4">
           <div className="flex gap-3 mb-2">
             <Link 
               href="/track" 
@@ -133,7 +125,6 @@ export default function Navbar() {
           <div className="h-px bg-gray-100 dark:bg-gray-800 w-full mb-2"></div>
           <Link href="/rate-list" onClick={() => setIsMobileMenuOpen(false)} className="text-[#E91E63] font-bold py-2 uppercase text-sm tracking-wider">Rate List</Link>
           <Link href="/womens" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-800 dark:text-gray-200 font-medium py-2 uppercase text-sm tracking-wider">Women&apos;s Tailoring</Link>
-          <Link href="/mens" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-800 dark:text-gray-200 font-medium py-2 uppercase text-sm tracking-wider">Men&apos;s Tailoring</Link>
           <Link href="/bulk-order" onClick={() => setIsMobileMenuOpen(false)} className="text-gray-800 dark:text-gray-200 font-medium py-2 uppercase text-sm tracking-wider">Bulk Order</Link>
         </div>
       )}

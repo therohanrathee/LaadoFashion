@@ -92,6 +92,7 @@ export default async function DashboardPage() {
     const { data: catalogData } = await supabase
       .from('catalog_items')
       .select('*')
+      .in('category', ['Women', 'Jutti'])
       .order('category')
       .order('name')
     adminCatalog = catalogData || []

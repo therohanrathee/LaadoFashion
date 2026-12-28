@@ -31,15 +31,14 @@ export default function ProductCard({ item }: ProductCardProps) {
           />
         </div>
         
-          {/* Text Area Below Image */}
-        <div className="px-4 py-4 flex flex-col gap-1.5 flex-grow justify-between relative">
-          <h3 className="text-[14px] md:text-[15px] font-sans font-semibold tracking-tight text-gray-900 dark:text-gray-100 leading-tight pr-8">
+        <div className="px-3 sm:px-4 py-4 flex flex-col gap-1.5 flex-grow justify-between relative">
+          <h3 className="text-[14px] md:text-[15px] font-sans font-semibold tracking-tight text-gray-900 dark:text-gray-100 leading-tight">
             {item.name}
           </h3>
           
-          <div className="flex items-baseline gap-1.5 mt-1 pr-8">
+          <div className="flex flex-wrap items-baseline gap-x-1.5 mt-1 pr-10">
             {item.originalPrice && (
-              <span className="text-[10px] md:text-xs font-medium text-gray-400 dark:text-gray-500 line-through decoration-[2px] decoration-gray-400 dark:decoration-gray-500 mr-1">
+              <span className="w-full text-[10px] md:text-xs font-medium text-gray-400 dark:text-gray-500 line-through decoration-[2px] decoration-gray-400 dark:decoration-gray-500">
                 ₹{item.originalPrice}
               </span>
             )}
@@ -47,8 +46,7 @@ export default function ProductCard({ item }: ProductCardProps) {
             <span className="text-[16px] md:text-lg font-bold text-[#E91E63]">₹{item.basePrice}</span>
           </div>
 
-          {/* Persistent Add to Cart Button (All devices) */}
-          <div className="absolute bottom-4 right-4 z-20">
+          <div className="absolute bottom-4 right-3 sm:right-4 z-20">
             {item.isActive !== false && (
               <EnquireButton 
                 item={{ id: item.id, name: item.name, basePrice: item.basePrice, image: item.image }} 

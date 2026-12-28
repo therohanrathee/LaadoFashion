@@ -155,7 +155,7 @@ export default function EnquiryDrawer() {
                         value={formData.requirements}
                         onChange={e => setFormData({...formData, requirements: e.target.value})}
                         className="w-full px-4 py-3 bg-white dark:bg-[#141414] border border-gray-200 dark:border-white/10 rounded-xl focus:border-[#E91E63] focus:ring-1 focus:ring-[#E91E63] outline-none resize-none"
-                        placeholder="e.g., Need a 2-piece suit for a wedding next month..."
+                        placeholder="e.g., I need a bridal blouse stitched for a wedding next month..."
                       />
                     </div>
 

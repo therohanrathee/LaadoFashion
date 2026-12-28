@@ -41,7 +41,7 @@ export default function BulkOrderPage() {
               Bulk Orders & Contact
             </h1>
             <p className="text-gray-600 dark:text-gray-300 text-lg mb-3 md:mb-6 md:mb-12">
-              Whether you're looking for wedding trousseaus or large boutique orders, our team is ready to deliver premium quality at scale.
+              Planning a wedding trousseau or matching outfits for a group? Tell us how many blouses, suits, dresses or lehengas you need and when you need them.
             </p>
 
             <div className="grid grid-cols-2 gap-4 md:grid-cols-1 md:gap-8">

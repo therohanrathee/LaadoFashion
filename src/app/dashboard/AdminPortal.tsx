@@ -490,7 +490,6 @@ export default function AdminPortal({ orders = [], employees = [], bulkOrders = 
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Category</label>
                   <select name="category" required defaultValue={catalogModal.item?.category || 'Women'} className="w-full border-gray-200 dark:border-white/10 rounded-lg p-2.5 text-sm focus:ring-[#E91E63] focus:border-[#E91E63]">
                     <option value="Women">Women</option>
-                    <option value="Men">Men</option>
                     <option value="Jutti">Jutti</option>
                   </select>
                 </div>

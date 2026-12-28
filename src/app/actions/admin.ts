@@ -36,7 +36,7 @@ export async function updateCatalogItem(id: string, data: any) {
   
   // Revalidate frontend pages so updates are live instantly
   revalidatePath('/')
-  revalidatePath('/mens')
+  revalidatePath('/rate-list')
   revalidatePath('/womens')
   revalidatePath('/cart')
   revalidatePath('/dashboard')
@@ -48,7 +48,7 @@ export async function createCatalogItem(data: any) {
   const { error } = await supabase.from('catalog_items').insert(data)
   if (error) return { error: error.message }
   revalidatePath('/')
-  revalidatePath('/mens')
+  revalidatePath('/rate-list')
   revalidatePath('/womens')
   revalidatePath('/dashboard')
   return { success: true }
@@ -59,7 +59,7 @@ export async function deleteCatalogItem(id: string) {
   const { error } = await supabase.from('catalog_items').delete().eq('id', id)
   if (error) return { error: error.message }
   revalidatePath('/')
-  revalidatePath('/mens')
+  revalidatePath('/rate-list')
   revalidatePath('/womens')
   revalidatePath('/cart')
   revalidatePath('/dashboard')

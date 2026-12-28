@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
 import { EnquiryProvider } from "@/context/EnquiryContext";
 import EnquiryDrawer from "@/components/ui/EnquiryDrawer";
 import Script from "next/script";
@@ -11,37 +12,36 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+const title = "Laado Fashion & Boutique | Women's Tailoring in Gurugram";
+const description = "Custom stitching for blouses, salwar suits, Anarkalis, lehengas and dresses. Book home measurements, fabric pickup and delivery in Gurugram.";
+const previewImage = '/images/google_ads_womens_landscape.jpg';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://laadofashion.com'), // Adjust this to your actual production domain
+  metadataBase: new URL(siteUrl),
   title: {
     template: "%s | Laado Fashion & Boutique Gurugram",
-    default: "Laado Fashion & Boutique | Premium Doorstep Tailoring in Gurugram",
+    default: title,
   },
-  description: "Professional doorstep tailoring services in Gurugram. We specialize in 2-piece suit stitching, Anarkali suits, lehengas, bespoke menswear, and boutique fashion stitching near you.",
+  description,
   keywords: [
-    "Tailor near me", "professional tailoring services near me", "doorstep tailoring near me", 
-    "Laado Fashion", "Laado Fashion and Boutique", "Laado Fashion & Boutique", "Laado Boutique",
-    "stitching near me", "boutique stitching near me", "custom tailoring Gurugram", 
-    "2 piece suit stitching near me", "suit stitching near me", "Anarkali suit stitching near me",
-    "Lehenga stitching near me", "Sherwani stitching near me", "Kurta Pajama stitching near me",
-    "blouse stitching near me", "bridal blouse stitching", "tuxedo stitching near me",
-    "safari suit stitching", "western dress stitching", "online tailor Gurugram",
-    "best ladies tailor in Gurugram", "best gents tailor in Gurugram"
+    "Laado Fashion & Boutique", "ladies tailor in Gurugram", "women's tailoring in Gurgaon",
+    "doorstep tailoring in Gurugram", "blouse stitching near me", "bridal blouse stitching",
+    "salwar suit stitching", "Anarkali suit stitching", "lehenga stitching", "western dress stitching",
   ],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: "Laado Fashion & Boutique | Premium Doorstep Tailoring",
-    description: "Expert tailors brought to your doorstep in Gurugram. Book a home measurement for custom suits, lehengas, and boutique stitching.",
-    url: 'https://laadofashion.com',
+    title,
+    description,
+    url: siteUrl,
     siteName: 'Laado Fashion & Boutique',
     images: [
       {
-        url: '/images/home/hero_sewing_machine.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Laado Fashion Premium Tailoring Services',
+        url: previewImage,
+        width: 1376,
+        height: 768,
+        alt: 'Bridal lehenga fitting at Laado Fashion & Boutique',
       }
     ],
     locale: 'en_IN',
@@ -49,9 +49,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Laado Fashion & Boutique | Doorstep Tailor",
-    description: "Professional custom tailoring and stitching services delivered to your home in Gurugram.",
-    images: ['/images/home/hero_sewing_machine.jpg'],
+    title,
+    description,
+    images: [previewImage],
   },
   robots: {
     index: true,
@@ -77,10 +77,10 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Tailor",
     "name": "Laado Fashion & Boutique",
-    "image": "https://laadofashion.com/images/home/hero_sewing_machine.jpg",
-    "@id": "https://laadofashion.com",
-    "url": "https://laadofashion.com",
-    "telephone": "+919999999999", // Can be updated with real phone
+    "image": siteUrl + previewImage,
+    "@id": siteUrl,
+    "url": siteUrl,
+    "telephone": "+919716299990",
     "priceRange": "₹₹",
     "address": {
       "@type": "PostalAddress",
@@ -116,7 +116,7 @@ export default function RootLayout({
         "@type": "Offer",
         "itemOffered": {
           "@type": "Service",
-          "name": "2 Piece Suit Stitching"
+          "name": "Blouse Stitching"
         }
       },
       {

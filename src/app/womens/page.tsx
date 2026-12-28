@@ -1,15 +1,17 @@
 import Navbar from '@/components/home/Navbar'
 import Footer from '@/components/home/Footer'
-import Link from 'next/link'
-import Image from 'next/image'
-import { fetchCatalogItems } from '@/app/actions/catalog'
+import { fetchWomensCatalog } from '@/app/actions/catalog'
 import SplitBookButton from '@/components/ui/SplitBookButton'
 import ProductCard from '@/components/cart/ProductCard'
 
+export const metadata = {
+  title: "Women's Tailoring & Stitching",
+  description: "Browse blouse, suit, lehenga and dress stitching prices. Request a home measurement in Gurugram with Laado Fashion & Boutique.",
+  alternates: { canonical: '/womens' },
+}
+
 export default async function WomensCollectionPage() {
-  const catalog = await fetchCatalogItems()
-  const visibleCatalog = catalog.filter(item => item.isActive || item.name.toLowerCase().includes('jutti'))
-  const womensCatalog = visibleCatalog.filter(item => item.category === 'Women' && !item.name.toLowerCase().includes('jutti'))
+  const womensCatalog = await fetchWomensCatalog()
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -20,10 +22,10 @@ export default async function WomensCollectionPage() {
           <div className="text-center mb-16">
             <span className="text-[#E91E63] text-sm font-semibold uppercase tracking-[0.2em]">Boutique Stitching Near You</span>
             <h1 className="text-4xl md:text-5xl font-serif font-bold text-[#1a1a1a] dark:text-white mt-4 mb-4">
-              Women's Tailoring in Gurugram
+              Women&apos;s Tailoring in Gurugram
             </h1>
             <p className="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto text-lg leading-relaxed">
-              Discover our exclusive range of beautifully crafted women's wear. From Anarkali suit stitching near you to custom bridal lehengas, we provide premium boutique fashion at your doorstep.
+              Choose a blouse, suit, lehenga or dress and tell us how you want it stitched. We take your measurements and collect your fabric at home.
             </p>
           </div>
 

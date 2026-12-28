@@ -12,17 +12,17 @@ export default function HeroSection() {
       {/* Mobile Background Image (Starts below the header to prevent muddying the translucent navbar) */}
       <div className="absolute top-[72px] lg:top-0 left-0 right-0 bottom-0 z-0 lg:hidden block bg-[#0a0a0a]">
         <Image 
-          src="/images/home/mobile_hero_tailor_v6.jpg" 
-          alt="Master tailor" 
+          src="/images/google_ads_womens_landscape.jpg"
+          alt="A customer trying on a bridal lehenga at Laado Boutique"
           fill 
-          className="object-cover object-center"
+          className="object-cover object-[30%_center]"
           priority
-          sizes="100vw"
+          sizes="(max-width: 1023px) 100vh, 0vw"
         />
         {/* Gradient to darken the left side for text readability */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/90 via-[#0a0a0a]/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0a0a0a]/90 via-[#0a0a0a]/60 to-transparent" />
         {/* Gradient to darken the top for text readability and seamless transition */}
-        <div className="absolute top-0 left-0 right-0 h-[60%] bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/70 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-[48%] bg-gradient-to-b from-[#0a0a0a] via-[#0a0a0a]/50 to-transparent" />
       </div>
 
       {/* Desktop Background elements */}
@@ -43,11 +43,11 @@ export default function HeroSection() {
           <div className="text-left w-full mt-4 lg:mt-0 max-w-xl lg:max-w-none">
             <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="inline-flex items-center gap-2 bg-[#E91E63]/20 lg:bg-[#E91E63]/5 border border-[#E91E63]/30 lg:border-[#E91E63]/10 rounded-full px-4 py-2 mb-6 backdrop-blur-sm lg:backdrop-blur-none">
               <span className="w-2 h-2 rounded-full bg-[#E91E63] animate-pulse" />
-              <span className="text-[#E91E63] text-xs md:text-sm tracking-wide font-semibold uppercase">Gurugram's #1 Doorstep Tailoring Service</span>
+              <span className="text-pink-300 lg:text-[#E91E63] text-xs md:text-sm tracking-wide font-semibold uppercase">Women&apos;s Tailoring in Gurugram</span>
             </motion.div>
 
-            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.4 }} className="text-5xl sm:text-6xl lg:text-[4rem] font-serif font-bold leading-[1.08] mb-6 text-white lg:text-[#1a1a1a] dark:lg:text-white">
-              Laado Fashion<br className="hidden sm:block" /><span className="text-[#C5A55A]">&amp;</span> <span className="italic font-medium text-[#E91E63]">Boutique</span>
+            <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.4 }} className="text-[clamp(2rem,10vw,3rem)] sm:text-6xl lg:text-[4rem] font-serif font-bold leading-[1.08] mb-6 text-white lg:text-[#1a1a1a] dark:lg:text-white">
+              Laado Fashion<br /><span className="text-[#C5A55A]">&amp;</span> <span className="italic font-medium text-[#E91E63]">Boutique</span>
             </motion.h1>
 
             {/* Trust Indicators / Infographic Bar */}
@@ -58,7 +58,7 @@ export default function HeroSection() {
                </div>
                <div className="flex items-center gap-2 bg-white/10 lg:bg-white dark:lg:bg-white/10 backdrop-blur-md lg:backdrop-blur-none px-3 py-2 rounded-lg shadow-sm border border-white/20 lg:border-gray-100 dark:lg:border-white/20">
                   <Scissors className="w-4 h-4 text-[#E91E63]" />
-                  <span className="text-xs sm:text-sm font-semibold text-white lg:text-gray-700 dark:lg:text-gray-200">Custom Stitched Suits & Lehengas</span>
+                  <span className="text-xs sm:text-sm font-semibold text-white lg:text-gray-700 dark:lg:text-gray-200">Blouses, Suits &amp; Lehengas</span>
                </div>
                <div className="flex items-center gap-2 bg-white/10 lg:bg-white dark:lg:bg-white/10 backdrop-blur-md lg:backdrop-blur-none px-3 py-2 rounded-lg shadow-sm border border-white/20 lg:border-gray-100 dark:lg:border-white/20 hidden sm:flex">
                   <Truck className="w-4 h-4 text-white lg:text-[#C5A55A]" />
@@ -66,8 +66,8 @@ export default function HeroSection() {
                </div>
             </motion.div>
 
-            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7 }} className="text-base lg:text-lg text-gray-200 lg:text-gray-600 dark:lg:text-gray-300 font-light max-w-[280px] sm:max-w-md lg:max-w-lg mb-8 leading-relaxed">
-              Premium bespoke tailoring at your doorstep in Gurugram. Custom suits and bridal lehengas, crafted exclusively for you.
+            <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.7 }} className="text-base lg:text-lg text-gray-200 lg:text-gray-600 dark:lg:text-gray-300 font-light max-w-[235px] sm:max-w-sm lg:max-w-lg mb-8 leading-relaxed">
+              Custom stitching for everyday kurtas and bridal lehengas, with pickup and delivery at home.
             </motion.p>
 
             {/* CTA Area */}
@@ -110,8 +110,8 @@ export default function HeroSection() {
             className="relative hidden lg:block aspect-[4.2/5] w-full max-w-[460px] xl:max-w-[500px] lg:mx-auto rounded-2xl overflow-hidden shadow-2xl lg:-translate-y-2 xl:-translate-y-4"
           >
             <Image 
-              src="/images/home/hero_sewing_machine.jpg" 
-              alt="Master tailor operating a sewing machine" 
+              src="/images/google_ads_womens_portrait.jpg"
+              alt="A customer trying on a blue lehenga at Laado Boutique"
               fill 
               className="object-cover object-[center_65%]"
               priority

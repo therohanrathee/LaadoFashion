@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: 'Laado Fashion & Boutique',
     short_name: 'Laado Fashion',
-    description: 'Bespoke Custom Tailoring at Your Doorstep in Gurugram.',
+    description: "Women's tailoring with home measurements and delivery in Gurugram.",
     start_url: '/',
     display: 'standalone',
     background_color: '#000000',
