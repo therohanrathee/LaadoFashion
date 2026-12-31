@@ -181,6 +181,14 @@
   object-fit: cover;
   object-position: 60% top;
 }
+/* Keep the full head-to-waist composition when the hero stops growing taller. */
+@media (min-width: 1927px) {
+  .hero picture {
+    width: 1927px;
+    margin-inline: auto;
+    mask-image: linear-gradient(90deg, transparent, black 10% 90%, transparent);
+  }
+}
 .hero:before {
   content: '';
   background: linear-gradient(90deg, #fff9eed4, #fff6e88c 36%, transparent 64%);
@@ -329,7 +337,7 @@
 }
 .split > img {
   width: 100%;
-  border-radius: 200px 200px 12px 12px;
+  border-radius: 30% 30% 12px 12px / 24% 24% 12px 12px;
   max-height: 600px;
   object-fit: cover;
 }
@@ -506,7 +514,7 @@
     height: min(84vw, 420px);
   }
   .hero img {
-    object-position: 89% top;
+    object-position: 90% top;
   }
   .hero:before {
     background: linear-gradient(transparent, #fff6e9);

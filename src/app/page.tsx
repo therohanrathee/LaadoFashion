@@ -55,6 +55,10 @@ export default function Home() {
       <main className="store">
         <section className="hero">
           <picture>
+            <source
+              media="(max-width: 700px) and (prefers-color-scheme: dark)"
+              srcSet="/images/laado/evening-small.webp 1x, /images/laado/evening.webp 2x"
+            />
             <source media="(prefers-color-scheme: dark)" srcSet="/images/laado/evening.webp" />
             <source
               media="(max-width: 700px)"
@@ -128,7 +132,7 @@ export default function Home() {
               unoptimized
               width={960}
               height={1200}
-              alt="A tailor guiding pink embroidered silk through a modern JACK sewing machine"
+              alt="A tailor adjusting the sleeve of an embroidered pink blouse on a dress form"
             />
             <div>
               <p className="kicker">Doorstep service</p>
