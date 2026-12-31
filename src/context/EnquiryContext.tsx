@@ -24,20 +24,20 @@ export function EnquiryProvider({ children }: { children: ReactNode }) {
   const [interestedItem, setInterestedItem] = useState<InterestedItem | null>(null)
 
   const openEnquiry = (item?: InterestedItem) => {
-    if (item) {
-      setInterestedItem(item)
-    }
+    setInterestedItem(item ?? null)
     setIsDrawerOpen(true)
   }
 
   return (
-    <EnquiryContext.Provider value={{ 
-      isDrawerOpen, 
-      setIsDrawerOpen, 
-      interestedItem, 
-      setInterestedItem,
-      openEnquiry
-    }}>
+    <EnquiryContext.Provider
+      value={{
+        isDrawerOpen,
+        setIsDrawerOpen,
+        interestedItem,
+        setInterestedItem,
+        openEnquiry,
+      }}
+    >
       {children}
     </EnquiryContext.Provider>
   )

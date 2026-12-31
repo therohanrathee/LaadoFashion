@@ -1,13 +1,31 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
+  const path = request.nextUrl.pathname
+  if (
+    [
+      '/',
+      '/robots.txt',
+      '/sitemap.xml',
+      '/privacy-policy',
+      '/terms-and-conditions',
+      '/manifest.webmanifest',
+      '/womens',
+      '/track',
+      '/bulk-order',
+      '/rate-list',
+    ].includes(path)
+  )
+    return NextResponse.next()
+
   let supabaseResponse = NextResponse.next({
     request,
   })
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL!
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  const key =
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 
   const supabase = createServerClient(url, key, {
     cookies: {
@@ -15,12 +33,12 @@ export async function middleware(request: NextRequest) {
         return request.cookies.getAll()
       },
       setAll(cookiesToSet) {
-        cookiesToSet.forEach(({ name, value, options }) => request.cookies.set(name, value))
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
         supabaseResponse = NextResponse.next({
           request,
         })
         cookiesToSet.forEach(({ name, value, options }) =>
-          supabaseResponse.cookies.set(name, value, options)
+          supabaseResponse.cookies.set(name, value, options),
         )
       },
     },
@@ -31,13 +49,9 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const path = request.nextUrl.pathname
-
-  // Public routes that don't require auth
-  const isPublicRoute = ['/', '/robots.txt', '/sitemap.xml'].includes(path) ||
-    ['/login', '/auth', '/order', '/track', '/womens', '/bulk-order', '/rate-list'].some(
-      route => path === route || path.startsWith(route + '/')
-    )
+  const isPublicRoute = ['/login', '/auth', '/order'].some(
+    (route) => path === route || path.startsWith(route + '/'),
+  )
 
   // Redirect to login if accessing a protected route without being authenticated
   if (!user && !isPublicRoute) {
@@ -67,6 +81,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - images, icons (public folder assets)
      */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_vercel/insights/|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|woff2)$).*)',
   ],
 }

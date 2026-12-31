@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Women's tailoring with home measurements and delivery in Gurugram.",
     start_url: '/',
     display: 'standalone',
-    background_color: '#000000',
-    theme_color: '#E91E63',
+    background_color: '#fffcf7',
+    theme_color: '#08253b',
     icons: [
       {
         src: '/icon-192x192.png',

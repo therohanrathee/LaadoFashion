@@ -1,36 +1,43 @@
-import type { Metadata, Viewport } from "next";
-import "./globals.css";
-import { siteUrl } from "@/lib/site";
-import { EnquiryProvider } from "@/context/EnquiryContext";
-import EnquiryDrawer from "@/components/ui/EnquiryDrawer";
-import Script from "next/script";
-import { Analytics } from '@vercel/analytics/next';
+import type { Metadata, Viewport } from 'next'
+import './globals.css'
+import './store.css'
+import { siteUrl, phones, address } from '@/lib/site'
+import { EnquiryProvider } from '@/context/EnquiryContext'
+import EnquiryDrawer from '@/components/ui/EnquiryDrawer'
+
+import { Analytics } from '@vercel/analytics/next'
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-};
+}
 
-const title = "Laado Fashion & Boutique | Women's Tailoring in Gurugram";
-const description = "Custom stitching for blouses, salwar suits, Anarkalis, lehengas and dresses. Book home measurements, fabric pickup and delivery in Gurugram.";
-const previewImage = '/images/google_ads_womens_landscape.jpg';
+const title = "Laado Fashion & Boutique | Women's Tailoring in Gurugram"
+const description =
+  'Custom stitching for blouses, salwar suits, Anarkalis, lehengas and dresses. Book home measurements, fabric pickup and delivery in Gurugram.'
+const previewImage = '/images/laado/share.jpg'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    template: "%s | Laado Fashion & Boutique Gurugram",
+    template: '%s | Laado Fashion & Boutique Gurugram',
     default: title,
   },
   description,
   keywords: [
-    "Laado Fashion & Boutique", "ladies tailor in Gurugram", "women's tailoring in Gurgaon",
-    "doorstep tailoring in Gurugram", "blouse stitching near me", "bridal blouse stitching",
-    "salwar suit stitching", "Anarkali suit stitching", "lehenga stitching", "western dress stitching",
+    'Laado Fashion & Boutique',
+    'ladies tailor in Gurugram',
+    "women's tailoring in Gurgaon",
+    'doorstep tailoring in Gurugram',
+    'blouse stitching near me',
+    'bridal blouse stitching',
+    'salwar suit stitching',
+    'Anarkali suit stitching',
+    'lehenga stitching',
+    'western dress stitching',
   ],
-  alternates: {
-    canonical: '/',
-  },
+
   openGraph: {
     title,
     description,
@@ -39,10 +46,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: previewImage,
-        width: 1376,
-        height: 768,
-        alt: 'Bridal lehenga fitting at Laado Fashion & Boutique',
-      }
+        width: 1200,
+        height: 630,
+        alt: 'Laado Fashion & Boutique',
+      },
     ],
     locale: 'en_IN',
     type: 'website',
@@ -64,89 +71,73 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
-};
+}
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
-  
   // JSON-LD Structured Data for LocalBusiness
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Tailor",
-    "name": "Laado Fashion & Boutique",
-    "image": siteUrl + previewImage,
-    "@id": siteUrl,
-    "url": siteUrl,
-    "telephone": "+919716299990",
-    "priceRange": "₹₹",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Gurugram",
-      "addressRegion": "Haryana",
-      "addressCountry": "IN"
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: 'Laado Fashion & Boutique',
+    image: siteUrl + previewImage,
+    '@id': siteUrl,
+    url: siteUrl,
+    telephone: phones.map((n) => n.replaceAll(' ', '')),
+    priceRange: '₹₹',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: address.split(', Gurugram')[0],
+      postalCode: '122006',
+      addressLocality: 'Gurugram',
+      addressRegion: 'Haryana',
+      addressCountry: 'IN',
     },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 28.494207,
-      "longitude": 77.025033
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '09:00',
+      closes: '20:00',
     },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-      ],
-      "opens": "09:00",
-      "closes": "20:00"
-    },
-    "sameAs": [
-      "https://www.instagram.com/laadofashion", // placeholders
-      "https://www.facebook.com/laadofashion"
+    makesOffer: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Blouse Stitching',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Anarkali Suit Stitching',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Bridal Lehenga Stitching',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Doorstep Measurements',
+        },
+      },
     ],
-    "makesOffer": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Blouse Stitching"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Anarkali Suit Stitching"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Bridal Lehenga Stitching"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Doorstep Measurements"
-        }
-      }
-    ]
-  };
+  }
 
   return (
     <html lang="en" className="h-full antialiased overflow-x-hidden">
       <head>
-        <Script
+        <script
           id="local-business-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -157,8 +148,8 @@ export default function RootLayout({
           {children}
           <EnquiryDrawer />
         </EnquiryProvider>
-        <Analytics />
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
-  );
+  )
 }

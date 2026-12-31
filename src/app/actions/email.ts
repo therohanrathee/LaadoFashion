@@ -25,10 +25,10 @@ export async function sendOrderConfirmationEmail(data: {
     await resend.emails.send({
       from: 'Laado Boutique <orders@laadoboutique.in>',
       to: [data.email],
-      subject: `Order Received! Tracking ID: ${data.orderId.split('-')[0]}`,
+      subject: `Order received · Reference ${data.orderId.split('-')[0]}`,
       html: `
-        <div style="font-family: sans-serif; max-w: 600px; margin: 0 auto;">
-          <h2 style="color: #E91E63;">Thank you for your order, ${data.name}!</h2>
+        <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #b60648;">Thank you for your order, ${data.name}!</h2>
           <p>We have successfully received your stitching request.</p>
           
           <div style="background-color: #f9f9f9; padding: 16px; border-radius: 8px; margin: 20px 0;">
@@ -39,13 +39,13 @@ export async function sendOrderConfirmationEmail(data: {
           <p>Our runner has been assigned and will contact you shortly to arrange your measurement and fabric pickup.</p>
           
           <div style="text-align: center; margin-top: 32px;">
-            <a href="${trackingLink}" style="background-color: #E91E63; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+            <a href="${trackingLink}" style="background-color: #b60648; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
               Track Your Order Live
             </a>
           </div>
           
           <p style="margin-top: 32px; font-size: 12px; color: #999; text-align: center;">
-            Order ID: ${data.orderId}
+            Tracking ID: ${data.orderId}
           </p>
         </div>
       `
