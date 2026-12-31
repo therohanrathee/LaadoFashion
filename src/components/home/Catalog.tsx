@@ -1,26 +1,11 @@
 'use client'
-import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
-import { ArrowUpRight } from 'lucide-react'
 import { type CatalogItem } from '@/app/actions/catalog'
-import { groups, group, label, photo, price, filterLink } from '@/lib/garments'
+import { groups, group, label, filterLink } from '@/lib/garments'
 import EnquireButton from '../ui/EnquireButton'
-function Portrait({ item }: { item: CatalogItem }) {
-  const [failed, setFailed] = useState(false)
-  const src = photo(item)
-  return (
-    <div className="portrait">
-      <Image
-        src={!src || failed ? '/images/laado/making.webp' : src}
-        alt=""
-        fill
-        unoptimized
-        onError={() => setFailed(true)}
-      />
-    </div>
-  )
-}
+import GarmentCard from './GarmentCard'
+
 export default function Catalog({ items, category }: { items: CatalogItem[]; category?: string }) {
   const [query, setQuery] = useState('')
   const selected = category && groups.includes(category) ? category : 'All'
@@ -51,18 +36,7 @@ export default function Catalog({ items, category }: { items: CatalogItem[]; cat
       </div>
       <div className="cards">
         {results.map((item) => (
-          <EnquireButton className="garment" key={item.id} item={item}>
-            <Portrait item={item} />
-            <h3>
-              {label(item.name)} <ArrowUpRight size={19} />
-            </h3>
-            <p>
-              From {price(item.basePrice)}{' '}
-              {item.originalPrice && item.originalPrice > item.basePrice ? (
-                <s>{price(item.originalPrice)}</s>
-              ) : null}
-            </p>
-          </EnquireButton>
+          <GarmentCard key={item.id} item={item} />
         ))}
       </div>
       {!results.length && (

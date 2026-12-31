@@ -11,6 +11,11 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
+  colorScheme: 'light dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fffcf7' },
+    { media: '(prefers-color-scheme: dark)', color: '#091824' },
+  ],
 }
 
 const title = "Laado Fashion & Boutique | Women's Tailoring in Gurugram"

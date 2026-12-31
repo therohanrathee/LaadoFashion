@@ -30,13 +30,16 @@ export default function Navbar() {
     >
       <div className="wrap row">
         <Link href="/" onClick={() => setPanel('')}>
-          <Image
-            src="/images/laado/logo.svg"
-            alt="Laado Fashion & Boutique"
-            width={190}
-            height={60}
-            priority
-          />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcSet="/images/laado/light.svg" />
+            <Image
+              src="/images/laado/logo.svg"
+              alt="Laado Fashion & Boutique"
+              width={190}
+              height={60}
+              loading="eager"
+            />
+          </picture>
         </Link>
         <nav aria-label="Main" id="menu" className={panel === 'menu' ? 'expanded' : ''}>
           {links.map(([href, label]) => (

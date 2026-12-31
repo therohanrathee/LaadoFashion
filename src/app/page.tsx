@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowRight, ArrowUpRight, House, Scissors, Truck, Timer, MapPin } from 'lucide-react'
+import { ArrowRight, House, Scissors, Truck, Timer, MapPin } from 'lucide-react'
 import Navbar from '@/components/home/Navbar'
 import Footer from '@/components/home/Footer'
 import EnquireButton from '@/components/ui/EnquireButton'
 import { fetchWomensCatalog } from './actions/catalog'
-import { groups, group, filterLink, price } from '@/lib/garments'
-import { mapsUrl } from '@/lib/site'
+import { label } from '@/lib/garments'
+import ServicesCarousel from '@/components/home/ServicesCarousel'
+import Testimonials from '@/components/home/Testimonials'
 import { Suspense } from 'react'
 
 export const metadata = { alternates: { canonical: '/' } }
@@ -32,31 +33,20 @@ const steps = [
 ]
 async function Collections() {
   const items = await fetchWomensCatalog()
-  return (
-    <div className="cards">
-      {['blouse', 'suit-with-salwar', 'lehenga-choli', 'western-dress'].map((file, i) => {
-        const prices = items.filter((x) => group(x.name) === groups[i]).map((x) => x.basePrice)
-        if (items.length && !prices.length) return null
-        return (
-          <Link href={filterLink(groups[i])} key={file}>
-            <div className="portrait">
-              <Image
-                src={'/images/laado/' + file + '.webp'}
-                alt=""
-                fill
-                sizes="(max-width:700px) 46vw, 320px"
-                unoptimized
-              />
-            </div>
-            <h3>
-              {groups[i]} <ArrowUpRight size={20} />
-            </h3>
-            {prices.length > 0 && <p>From {price(Math.min(...prices))}</p>}
-          </Link>
-        )
-      })}
-    </div>
-  )
+  if (!items.length)
+    return (
+      <div className="empty">
+        <p>Prices are temporarily unavailable. Contact us for a quote.</p>
+        <EnquireButton />
+      </div>
+    )
+  // Keep the four featured styles first, then show the rest of the active catalogue.
+  const featured = ['Blouse', 'Suit with Salwar', 'Lehenga Choli', 'Western Dress']
+  const rank = (name: string) => {
+    const index = featured.indexOf(label(name))
+    return index === -1 ? featured.length : index
+  }
+  return <ServicesCarousel items={items.sort((a, b) => rank(a.name) - rank(b.name))} />
 }
 export default function Home() {
   return (
@@ -112,11 +102,15 @@ export default function Home() {
             ))}
           </div>
         </div>
-        <section className="wrap section">
+        <section
+          className="wrap section"
+          aria-labelledby="services-title"
+          aria-roledescription="carousel"
+        >
           <div className="sectionhead">
             <div>
               <p className="kicker">Our services</p>
-              <h2>What we stitch</h2>
+              <h2 id="services-title">What we stitch</h2>
             </div>
             <Link className="textlink" href="/womens">
               All services <ArrowRight size={18} />
@@ -129,11 +123,11 @@ export default function Home() {
         <section id="process" className="tint">
           <div className="wrap section split">
             <Image
-              src="/images/laado/making.webp"
+              src="/images/laado/tailor.webp"
               unoptimized
-              width={376}
-              height={505}
-              alt="Fabric being cut by hand"
+              width={960}
+              height={1200}
+              alt="A tailor guiding pink embroidered silk through a modern JACK sewing machine"
             />
             <div>
               <p className="kicker">Doorstep service</p>
@@ -151,14 +145,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section className="wrap section quote">
-          <p className="kicker">Client notes</p>
-          <blockquote>“Great service! Designs are made as shown and loved their work.”</blockquote>
-          <p>Riya Phogat</p>
-          <a className="textlink" href={mapsUrl} target="_blank" rel="noopener noreferrer">
-            Find us on Google Maps <ArrowUpRight size={17} />
-          </a>
-        </section>
+        <Testimonials />
       </main>
       <Footer />
     </>

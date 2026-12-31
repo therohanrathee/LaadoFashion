@@ -113,7 +113,7 @@ export default function RequestForm({
         <Turnstile
           key={attempt}
           siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
-          options={{ theme: 'light', size: 'flexible', refreshExpired: 'auto' }}
+          options={{ theme: 'auto', size: 'flexible', refreshExpired: 'auto' }}
           onSuccess={(value) => {
             setToken(value)
             setError('')

@@ -24,7 +24,15 @@
   font-display: swap;
 }
 :is(.shopnav, .store, .shopfoot, .visit) {
-  --navy: #08253b;
+  --ink: #08253b;
+  --field: white;
+  --edge: #c9bfb1;
+  --accent: #b60648;
+  --accent-hover: #900334;
+  --tint: #f8f0e6;
+  --band: #faf3e9;
+  --footer: #08253b;
+  --gold: #a67529;
   --pink: #b60648;
   --paper: #fffcf7;
   --line: #e8ddcf;
@@ -33,9 +41,9 @@
     400 15px/1.7 Poppins,
     Arial,
     sans-serif;
-  color: var(--navy);
+  color: var(--ink);
   background: var(--paper);
-  color-scheme: light;
+  color-scheme: light dark;
 }
 :is(.shopnav, .store, .shopfoot, .visit) :is(button, a) {
   cursor: pointer;
@@ -99,14 +107,14 @@
   place-items: center;
   width: 43px;
   height: 43px;
-  border: 1px solid #c8bcaa;
+  border: 1px solid var(--edge);
   border-radius: 50%;
 }
 .numbers {
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  background: white;
+  background: var(--field);
   padding: 16px 22px;
   box-shadow: 0 8px 30px #35160f21;
   white-space: nowrap;
@@ -133,14 +141,14 @@
     sans-serif;
 }
 .btn {
-  background: var(--pink);
+  background: var(--accent);
   color: white;
   min-height: 52px;
   padding: 13px 27px;
   border-radius: 40px;
 }
 .btn:hover {
-  background: #900334;
+  background: var(--accent-hover);
 }
 .shopnav .btn {
   min-height: 44px;
@@ -151,7 +159,7 @@
   border-bottom: 1px solid currentColor;
 }
 .textlink:hover,
-.cards a:hover h3,
+.cards button:hover h3,
 .rate:hover,
 .numbers a:hover {
   color: var(--pink);
@@ -194,7 +202,7 @@
   content: '';
   width: 35px;
   height: 1px;
-  background: #b08745;
+  background: var(--gold);
 }
 .hero .kicker {
   gap: 8px;
@@ -236,7 +244,7 @@
   gap: 32px;
 }
 .benefits {
-  background: #faf3e9;
+  background: var(--band);
   border-block: 1px solid var(--line);
 }
 .benefits .wrap {
@@ -249,7 +257,7 @@
   flex: 1;
 }
 .benefits .wrap > div + div {
-  border-left: 1px solid #dccbb7;
+  border-left: 1px solid var(--edge);
 }
 .benefits svg {
   color: var(--pink);
@@ -292,13 +300,12 @@
   overflow: hidden;
   border-radius: 12px;
   aspect-ratio: 3/4;
-  background: #f0e8db;
+  background: var(--tint);
 }
 .portrait img {
   object-fit: cover;
   transition: transform 0.5s;
 }
-.cards a:hover img,
 .cards button:hover img {
   transform: scale(1.035);
 }
@@ -311,7 +318,7 @@
   align-self: start;
 }
 .tint {
-  background: #f8f0e6;
+  background: var(--tint);
 }
 .split {
   display: grid;
@@ -348,27 +355,26 @@
   text-align: center;
   max-width: 740px;
 }
-.quote .kicker,
 .heading .kicker {
   justify-content: center;
 }
-.quote .kicker:after,
 .heading .kicker:after {
   content: '';
   width: 35px;
   height: 1px;
-  background: #b08745;
+  background: var(--gold);
 }
 .quote blockquote {
   font-style: italic;
-  font-size: clamp(32px, 3vw, 52px);
-  margin: 24px 0;
-}
-.quote a {
-  margin-top: 24px;
+  font-size: clamp(28px, 2.65vw, 42px);
+  line-height: 1.15;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+  margin: auto;
+  padding: 20px 4px;
 }
 .shopfoot {
-  background: var(--navy);
+  background: var(--footer);
   color: #f5ecdf;
   font-size: 14px;
 }
@@ -467,9 +473,6 @@
   }
   .cards {
     grid-template-columns: repeat(3, 1fr);
-  }
-  .section .cards {
-    grid-template-columns: repeat(2, 1fr);
   }
   .split {
     gap: 5%;
@@ -577,8 +580,8 @@
   }
   .split > img {
     border-radius: 12px;
-    max-height: 300px;
-    object-position: center 32%;
+    width: min(100%, 420px);
+    margin: auto;
   }
   .footgrid {
     padding: 40px 0;
@@ -655,12 +658,12 @@
 .filters input {
   margin-left: auto;
   width: 215px;
-  background: white;
+  background: var(--field);
 }
 .filters a:hover,
 .filters a[aria-current] {
-  color: white;
-  background: var(--navy);
+  color: var(--paper);
+  background: var(--ink);
 }
 .garment h3 {
   letter-spacing: -0.02em;
@@ -738,9 +741,9 @@
   padding: 10px 13px;
   width: 100%;
   min-width: 0;
-  border: 1px solid #c9bfb1;
+  border: 1px solid var(--edge);
   border-radius: 8px;
-  background: white;
+  background: var(--field);
 }
 .request textarea {
   resize: vertical;
@@ -832,4 +835,194 @@
 }
 .tracker li[aria-current]::before {
   content: 'Current step · ';
+}
+
+/* Snap to individual services on touch and page through the row with arrows. */
+.cards.service-track {
+  --gap: clamp(14px, 1.6vw, 28px);
+  position: relative;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 3 * var(--gap)) / 4);
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.service-track::-webkit-scrollbar {
+  display: none;
+}
+.service-track .garment {
+  scroll-snap-align: start;
+}
+.store .service-track .garment:focus-visible {
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+.service-track .garment:focus-visible .portrait {
+  outline: 3px solid var(--gold);
+  outline-offset: -4px;
+}
+.carousel-controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 28px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.carousel-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.carousel-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.carousel-controls button:enabled:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+.carousel-line {
+  height: 2px;
+  flex: 1;
+  background: var(--line);
+  margin: 0 10px;
+  position: relative;
+}
+.carousel-line span {
+  position: absolute;
+  height: 100%;
+  background: var(--pink);
+  transition: left 0.3s;
+}
+.quotes-window {
+  overflow: hidden;
+  margin-top: 28px;
+  touch-action: pan-y pinch-zoom;
+}
+.quotes-track {
+  display: flex;
+  transition: transform 0.65s cubic-bezier(0.2, 0.65, 0.25, 1);
+}
+.quotes-track figure {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.review-stars {
+  color: var(--gold);
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.quotes-track figcaption {
+  font-weight: 500;
+  color: var(--pink);
+}
+.quote .carousel-controls {
+  margin-top: 22px;
+  gap: 16px;
+}
+.quote .carousel-controls button:last-child {
+  border: 0;
+  margin-left: -10px;
+}
+.quote .textlink {
+  font-size: 13px;
+  margin-top: 17px;
+}
+@media (max-width: 960px) {
+  .cards.service-track {
+    grid-auto-columns: calc((100% - 2 * var(--gap)) / 3);
+  }
+}
+@media (max-width: 700px) {
+  .cards.service-track {
+    grid-auto-columns: calc((100% - var(--gap)) / 2);
+  }
+  .carousel-controls {
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .carousel-line {
+    margin: 0 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cards.service-track {
+    scroll-behavior: auto;
+  }
+  .quotes-track,
+  .carousel-line span {
+    transition: none;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :is(.shopnav, .store, .shopfoot, .visit) {
+    --ink: #fff6ea;
+    --paper: #091824;
+    --tint: #112535;
+    --band: #122635;
+    --field: #132b3b;
+    --line: #304351;
+    --edge: #647584;
+    --pink: #ff91b8;
+    --accent: #c60c53;
+    --accent-hover: #af0749;
+    --muted: #c5d1d9;
+    --gold: #e1b878;
+    --footer: #06121d;
+  }
+  .hero {
+    background: var(--paper);
+  }
+  .hero:before {
+    background: linear-gradient(
+      90deg,
+      #081623fa 0%,
+      #081623f5 20%,
+      #081623e9 32%,
+      #081623d9 39%,
+      #081623bc 45%,
+      #08162389 51%,
+      #08162352 57%,
+      #08162320 63%,
+      #08162309 70%,
+      #08162312
+    );
+  }
+  .hero em {
+    color: var(--pink);
+  }
+  .intro {
+    color: #e2e8ed;
+  }
+  .request [role='alert'] {
+    color: #ffacb7;
+  }
+  .request .selection,
+  .tracker li[aria-current] {
+    background: #402139;
+    color: #ffbed4;
+  }
+  .shopfoot {
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 700px) {
+    .hero:before {
+      top: min(57vw, 285px);
+      height: min(27.1vw, 136px);
+      background: linear-gradient(transparent, #09182429 25%, #091824bf 75%, var(--paper));
+    }
+  }
 }
