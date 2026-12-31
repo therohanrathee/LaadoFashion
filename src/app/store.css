@@ -969,50 +969,51 @@
 
 @media (prefers-color-scheme: dark) {
   :is(.shopnav, .store, .shopfoot, .visit) {
-    --ink: #fff6ea;
-    --paper: #091824;
-    --tint: #112535;
-    --band: #122635;
-    --field: #132b3b;
-    --line: #304351;
-    --edge: #647584;
-    --pink: #ff91b8;
-    --accent: #c60c53;
-    --accent-hover: #af0749;
-    --muted: #c5d1d9;
-    --gold: #e1b878;
-    --footer: #06121d;
+    --ink: #fff6eb;
+    --paper: #171415;
+    --tint: #211c1d;
+    --band: #211b1a;
+    --field: #2b2525;
+    --line: #453834;
+    --edge: #83746a;
+    --pink: #ff96b5;
+    --accent: #c51051;
+    --accent-hover: #ab0a44;
+    --muted: #cfc2ba;
+    --gold: #edc78c;
+    --footer: #100e0f;
   }
   .hero {
     background: var(--paper);
   }
   .hero:before {
-    background: linear-gradient(
-      90deg,
-      #081623fa 0%,
-      #081623f5 20%,
-      #081623e9 32%,
-      #081623d9 39%,
-      #081623bc 45%,
-      #08162389 51%,
-      #08162352 57%,
-      #08162320 63%,
-      #08162309 70%,
-      #08162312
-    );
+    background: none;
   }
-  .hero em {
-    color: var(--pink);
+  .hero em,
+  .kicker,
+  .benefits svg,
+  .step span,
+  .garment svg,
+  .rate svg,
+  .quotes-track figcaption {
+    color: var(--gold);
   }
   .intro {
-    color: #e2e8ed;
+    color: #f2e4d7;
+  }
+  .benefits .wrap > div + div {
+    border-color: var(--line);
+  }
+  .carousel-controls button,
+  .contacts button {
+    border-color: #756152;
   }
   .request [role='alert'] {
     color: #ffacb7;
   }
   .request .selection,
   .tracker li[aria-current] {
-    background: #402139;
+    background: #40212a;
     color: #ffbed4;
   }
   .shopfoot {
@@ -1020,9 +1021,9 @@
   }
   @media (max-width: 700px) {
     .hero:before {
-      top: min(57vw, 285px);
-      height: min(27.1vw, 136px);
-      background: linear-gradient(transparent, #09182429 25%, #091824bf 75%, var(--paper));
+      top: min(60vw, 300px);
+      height: min(24.1vw, 121px);
+      background: linear-gradient(transparent, #17141529 27%, #171415ca 78%, var(--paper));
     }
   }
 }

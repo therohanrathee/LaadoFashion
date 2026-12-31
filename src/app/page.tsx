@@ -55,6 +55,7 @@ export default function Home() {
       <main className="store">
         <section className="hero">
           <picture>
+            <source media="(prefers-color-scheme: dark)" srcSet="/images/laado/evening.webp" />
             <source
               media="(max-width: 700px)"
               srcSet="/images/laado/small.webp 1x, /images/laado/hero.webp 2x"
