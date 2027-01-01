@@ -1,26 +1,24 @@
-'use server'
-
-import fs from 'fs/promises'
-import path from 'path'
+import 'server-only'
 import sharp from 'sharp'
 
 import { createClient } from '@supabase/supabase-js'
 
-export async function uploadImage(formData: FormData) {
+export async function uploadImage(file: File) {
   try {
-    const file = formData.get('imageFile') as File | null
-    if (!file) {
-      return { error: 'No file provided' }
-    }
-
+    if (
+      !['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type) ||
+      file.size > 4 * 1024 * 1024
+    )
+      return { error: 'Choose a JPG, PNG, AVIF or WebP up to 4 MB.' }
     const buffer = Buffer.from(await file.arrayBuffer())
-    
+
     // Generate unique filename
-    const uniqueId = Date.now() + '-' + Math.round(Math.random() * 1E9)
+    const uniqueId = Date.now() + '-' + Math.round(Math.random() * 1e9)
     const filename = `upload-${uniqueId}.webp`
-    
+
     // Process image with sharp
-    const processedBuffer = await sharp(buffer)
+    const processedBuffer = await sharp(buffer, { limitInputPixels: 48000000 })
+      .rotate()
       .resize({ width: 800, withoutEnlargement: true })
       .webp({ quality: 80 })
       .toBuffer()
@@ -28,16 +26,14 @@ export async function uploadImage(formData: FormData) {
     // Initialize Supabase admin client
     const supabase = createClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
+      process.env.SUPABASE_SERVICE_ROLE_KEY!,
     )
 
     // Upload to Supabase Storage 'catalog' bucket
-    const { data, error } = await supabase.storage
-      .from('catalog')
-      .upload(filename, processedBuffer, {
-        contentType: 'image/webp',
-        upsert: false
-      })
+    const { error } = await supabase.storage.from('catalog').upload(filename, processedBuffer, {
+      contentType: 'image/webp',
+      upsert: false,
+    })
 
     if (error) {
       console.error('Supabase Storage Error:', error)
@@ -45,12 +41,10 @@ export async function uploadImage(formData: FormData) {
     }
 
     // Get public URL
-    const { data: publicUrlData } = supabase.storage
-      .from('catalog')
-      .getPublicUrl(filename)
+    const { data: publicUrlData } = supabase.storage.from('catalog').getPublicUrl(filename)
 
     return { url: publicUrlData.publicUrl }
-  } catch (error: any) {
+  } catch (error) {
     console.error('Image upload failed:', error)
     return { error: 'Failed to process and upload image.' }
   }

@@ -5,7 +5,7 @@ import Navbar from '@/components/home/Navbar'
 import Footer from '@/components/home/Footer'
 import EnquireButton from '@/components/ui/EnquireButton'
 import { fetchWomensCatalog } from './actions/catalog'
-import { label } from '@/lib/garments'
+import { label, visitPath } from '@/lib/garments'
 import ServicesCarousel from '@/components/home/ServicesCarousel'
 import Testimonials from '@/components/home/Testimonials'
 import { Suspense } from 'react'
@@ -46,7 +46,7 @@ async function Collections() {
     const index = featured.indexOf(label(name))
     return index === -1 ? featured.length : index
   }
-  return <ServicesCarousel items={items.sort((a, b) => rank(a.name) - rank(b.name))} />
+  return <ServicesCarousel items={[...items].sort((a, b) => rank(a.name) - rank(b.name))} />
 }
 export default function Home() {
   return (
@@ -83,8 +83,8 @@ export default function Home() {
               <em>at your doorstep.</em>
             </h1>
             <p className="intro">
-              Custom stitching for blouses, suits, lehengas and dresses, with measurements, pickup and
-              delivery at home.
+              Custom stitching for blouses, suits, lehengas and dresses, with measurements, pickup
+              and delivery at home.
             </p>
             <div className="actions">
               <EnquireButton />
@@ -146,7 +146,12 @@ export default function Home() {
                   </div>
                 </div>
               ))}
-              <EnquireButton />
+              <div className="actions">
+                <EnquireButton />
+                <Link className="textlink" href={visitPath}>
+                  Plan a home fitting <ArrowRight size={18} />
+                </Link>
+              </div>
             </div>
           </div>
         </section>

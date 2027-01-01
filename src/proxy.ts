@@ -4,8 +4,11 @@ import { NextResponse, type NextRequest } from 'next/server'
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname
   if (
+    path.startsWith('/stitching/') ||
     [
       '/',
+      '/doorstep-tailoring-gurugram',
+      '/sw.js',
       '/robots.txt',
       '/sitemap.xml',
       '/privacy-policy',

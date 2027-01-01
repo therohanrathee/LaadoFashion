@@ -1,3 +1,4 @@
+import { visitPath } from '@/lib/garments'
 import Link from 'next/link'
 import Image from 'next/image'
 import { phones, hours, address, mapsUrl, dial } from '@/lib/site'
@@ -34,6 +35,7 @@ export default function Footer() {
             <h3>Quick links</h3>
             <Link href="/womens">All services</Link>
             <Link href="/rate-list">Stitching prices</Link>
+            <Link href={visitPath}>Doorstep tailoring</Link>
             <Link href="/bulk-order">Bulk orders</Link>
             <Link href="/track">Track order</Link>
           </div>

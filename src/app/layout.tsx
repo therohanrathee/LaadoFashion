@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import './store.css'
-import { siteUrl, phones, address } from '@/lib/site'
+import { siteUrl, phones, address, mapsUrl } from '@/lib/site'
 import { EnquiryProvider } from '@/context/EnquiryContext'
 import EnquiryDrawer from '@/components/ui/EnquiryDrawer'
 
@@ -92,6 +92,8 @@ export default function RootLayout({
     '@id': siteUrl,
     url: siteUrl,
     telephone: phones.map((n) => n.replaceAll(' ', '')),
+    hasMap: mapsUrl,
+    areaServed: { '@type': 'City', name: 'Gurugram', alternateName: 'Gurgaon' },
     priceRange: '₹₹',
     address: {
       '@type': 'PostalAddress',
@@ -107,36 +109,6 @@ export default function RootLayout({
       opens: '09:00',
       closes: '20:00',
     },
-    makesOffer: [
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Blouse Stitching',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Anarkali Suit Stitching',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Bridal Lehenga Stitching',
-        },
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Doorstep Measurements',
-        },
-      },
-    ],
   }
 
   return (

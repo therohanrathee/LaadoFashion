@@ -1,9 +1,10 @@
 'use client'
+import Link from 'next/link'
 import Image from 'next/image'
 import { useState } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { type CatalogItem } from '@/app/actions/catalog'
-import { label, photo, price } from '@/lib/garments'
+import { label, photo, price, servicePath } from '@/lib/garments'
 import EnquireButton from '../ui/EnquireButton'
 function Portrait({ item }: { item: CatalogItem }) {
   const [failed, setFailed] = useState(false)
@@ -22,18 +23,37 @@ function Portrait({ item }: { item: CatalogItem }) {
 }
 
 export default function GarmentCard({ item }: { item: CatalogItem }) {
-  return (
-    <EnquireButton className="garment" item={item}>
+  const path = servicePath(item.name)
+  const body = (
+    <>
       <Portrait item={item} />
       <h3>
         {label(item.name)} <ArrowUpRight size={19} />
       </h3>
+    </>
+  )
+  return (
+    <article className="garment">
+      {path ? (
+        <Link href={path} prefetch={false}>
+          {body}
+        </Link>
+      ) : (
+        <EnquireButton item={item} className="plain">
+          {body}
+        </EnquireButton>
+      )}
       <p>
         From {price(item.basePrice)}{' '}
         {item.originalPrice && item.originalPrice > item.basePrice ? (
           <s>{price(item.originalPrice)}</s>
         ) : null}
       </p>
-    </EnquireButton>
+      {path && (
+        <EnquireButton item={item} className="quick">
+          Enquire now
+        </EnquireButton>
+      )}
+    </article>
   )
 }

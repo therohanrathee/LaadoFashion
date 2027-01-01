@@ -53,12 +53,12 @@ export default function ServicesCarousel({ items }: { items: CatalogItem[] }) {
         aria-label="Stitching services"
         onKeyDown={(event) => {
           if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
-          const active = (event.target as HTMLElement).closest('button')
+          const active = (event.target as HTMLElement).closest('.garment')
           if (!active) return
           event.preventDefault()
           const next =
             event.key === 'ArrowLeft' ? active.previousElementSibling : active.nextElementSibling
-          if (next instanceof HTMLButtonElement) next.focus()
+          next?.querySelector<HTMLElement>('a,button')?.focus()
         }}
       >
         {items.map((item) => (

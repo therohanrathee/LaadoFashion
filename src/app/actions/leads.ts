@@ -57,19 +57,7 @@ export async function submitLead(formData: {
   }
 
   // Await the notification to ensure Vercel serverless functions don't kill the process before it sends
-  await notifyAdminsNewLead(name).catch(console.error)
-
-  return { success: true }
-}
-
-export async function updateLeadStatus(leadId: string, status: string) {
-  const supabase = await createClient()
-
-  const { error } = await supabase.from('leads').update({ status }).eq('id', leadId)
-
-  if (error) {
-    return { success: false, error: error.message }
-  }
+  await notifyAdminsNewLead().catch(console.error)
 
   return { success: true }
 }

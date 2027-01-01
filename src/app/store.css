@@ -1035,3 +1035,37 @@
     }
   }
 }
+
+.cards article.garment {
+  grid-template-rows: 1fr auto auto;
+  align-content: start;
+}
+.cards .garment > a,
+.cards .garment > .plain {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  align-self: stretch;
+}
+.cards .garment > a:hover img {
+  transform: scale(1.035);
+}
+.cards .garment > a:hover h3,
+.rate a:hover {
+  color: var(--pink);
+}
+.rate a svg {
+  display: inline;
+  vertical-align: middle;
+}
+.store .quick {
+  color: var(--pink);
+  font-weight: 500;
+  font-size: 13px;
+  justify-self: start;
+  min-height: 40px;
+}
+.store .quick:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

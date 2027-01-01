@@ -1,8 +1,9 @@
+import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import Navbar from '@/components/home/Navbar'
 import Footer from '@/components/home/Footer'
 import EnquireButton from '@/components/ui/EnquireButton'
-import { groups, group, label, price } from '@/lib/garments'
+import { groups, group, label, price, servicePath } from '@/lib/garments'
 import { fetchWomensCatalog } from '../actions/catalog'
 export const metadata = {
   title: 'Stitching rate list',
@@ -20,7 +21,10 @@ export default async function Rates() {
           <div className="heading">
             <p className="kicker">Stitching charges</p>
             <h1>Rate list</h1>
-            <p className="sub">Starting prices for stitching your fabric. Select a style to enquire.</p>
+            <p className="sub">
+              Starting prices for stitching your fabric. Select a style for details or enquire
+              directly.
+            </p>
           </div>
           {groups.map((g) => {
             const list = items
@@ -29,13 +33,26 @@ export default async function Rates() {
             return list.length ? (
               <section className="ratebox" key={g}>
                 <h2>{g}</h2>
-                {list.map((item) => (
-                  <EnquireButton className="rate" key={item.id} item={item}>
-                    <span>{label(item.name)}</span>
-                    {price(item.basePrice)}
-                    <ArrowUpRight size={17} />
-                  </EnquireButton>
-                ))}
+                {list.map((item) => {
+                  const path = servicePath(item.name)
+                  return (
+                    <div key={item.id} className="rate">
+                      <span>
+                        {path ? (
+                          <Link href={path} prefetch={false}>
+                            {label(item.name)} <ArrowUpRight size={15} />
+                          </Link>
+                        ) : (
+                          label(item.name)
+                        )}
+                      </span>
+                      {price(item.basePrice)}
+                      <EnquireButton className="quick" item={item}>
+                        Enquire
+                      </EnquireButton>
+                    </div>
+                  )
+                })}
               </section>
             ) : null
           })}
@@ -45,8 +62,8 @@ export default async function Rates() {
           <div className="tint extras">
             <h2>Finishing & express orders</h2>
             <p>
-              Lining, padded cups, can-can and tassels cost extra. Ask about 48-hour delivery for select
-              garments. We’ll confirm your quote and timing before stitching.
+              Lining, padded cups, can-can and tassels cost extra. Ask about 48-hour delivery for
+              select garments. We’ll confirm your quote and timing before stitching.
             </p>
             <EnquireButton />
           </div>
