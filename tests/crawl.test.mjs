@@ -22,11 +22,52 @@ const excludePrivate =
 test('search crawlers can access public pages and find the canonical sitemap', async () => {
   const { body } = await read('/robots.txt', 'text/plain')
   assert.ok(body.includes('Sitemap: ' + site + '/sitemap.xml'))
-  for (const name of ['*', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot']) {
-    const group = body.split(/\r?\n\r?\n/).find((part) => part.includes('User-Agent: ' + name))
-    assert.ok(group?.includes('Allow: /'))
-    assert.match(group, /Disallow: \/dashboard/)
-    assert.doesNotMatch(group, /Disallow: \/(?:stitching|llms|$)/m)
+  const agents = new Set()
+  for (const group of body.split(/\r?\n\r?\n/)) {
+    const names = [...group.matchAll(/^User-Agent: (\S+)$/gm)].map((m) => m[1])
+    if (!names.length) continue
+    for (const name of names) agents.add(name)
+    // Every explicit group must preserve all of the wildcard exclusions.
+    const rules = group.split(/\r?\n/).filter((line) => /^(Allow|Disallow):/.test(line))
+    assert.deepEqual(rules, [
+      'Allow: /',
+      'Disallow: /admin',
+      'Disallow: /dashboard',
+      'Disallow: /login',
+      'Disallow: /cart',
+      'Disallow: /auth/',
+      'Disallow: /api/',
+      'Disallow: /track?',
+      'Disallow: /read/',
+    ])
+  }
+  for (const name of [
+    '*',
+    'Googlebot',
+    'Googlebot-Image',
+    'Googlebot-Video',
+    'bingbot',
+    'DuckDuckBot',
+    'BraveSearchBot',
+    'Applebot',
+    'YandexBot',
+    'YandexImages',
+    'Baiduspider',
+    'Baiduspider-image',
+    'Amzn-SearchBot',
+    'YouBot',
+    'OAI-SearchBot',
+    'Claude-SearchBot',
+    'PerplexityBot',
+    'Google-Extended',
+    'meta-externalagent',
+    'ChatGPT-User',
+    'Claude-User',
+    'Perplexity-User',
+    'meta-externalfetcher',
+    'facebookexternalhit',
+  ]) {
+    assert.ok(agents.has(name), 'Missing robots.txt entry for ' + name)
   }
   const locked = await fetch(base + '/dashboard', { redirect: 'manual' })
   assert.equal(new URL(locked.headers.get('location'), base).pathname, '/login')
