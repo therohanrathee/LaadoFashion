@@ -1,39 +1,16 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import type { Metadata } from 'next'
+import { homeVisit, delivery } from '@/lib/service-guides'
 import { ArrowRight, ArrowUpRight, CalendarDays, MapPin, Phone } from 'lucide-react'
 import Navbar from './Navbar'
 import Footer from './Footer'
 import GarmentCard from './GarmentCard'
 import EnquireButton from '../ui/EnquireButton'
 import { type CatalogItem } from '@/app/actions/catalog'
-import { price, visitPath } from '@/lib/garments'
+import { label, price, visitPath } from '@/lib/garments'
 import { siteUrl, address, phones, dial, hours, mapsUrl } from '@/lib/site'
 import './services.css'
 
-export function serviceMetadata(
-  title: string,
-  description: string,
-  path: string,
-  image: string,
-): Metadata {
-  const full = title + ' in Gurugram | Laado Fashion & Boutique'
-  return {
-    title: { absolute: full },
-    description,
-    alternates: { canonical: path },
-    openGraph: {
-      type: 'website',
-      siteName: 'Laado Fashion & Boutique',
-      locale: 'en_IN',
-      title: full,
-      description,
-      url: path,
-      images: [image],
-    },
-    twitter: { card: 'summary_large_image', title: full, description, images: [image] },
-  }
-}
 interface Props {
   item?: CatalogItem
   path: string
@@ -56,6 +33,7 @@ export default function ServicePage({
   answer,
   related,
 }: Props) {
+  const followUp = item ? homeVisit : delivery
   const url = siteUrl + path
   const crumbs = [
     ['Home', '/'],
@@ -122,12 +100,12 @@ export default function ServicePage({
               ),
             )}
           </nav>
-          <section className="guide-intro">
+          <section aria-labelledby="service-title" className="guide-intro">
             <div className="guide-photo">
               <Image
                 alt={
                   item
-                    ? item.name + ' design inspiration'
+                    ? label(item.name) + ' design inspiration'
                     : 'A tailor fitting a blouse on a dress form'
                 }
                 src={image}
@@ -138,15 +116,19 @@ export default function ServicePage({
             </div>
             <div>
               <p className="kicker">{item ? 'Made to measure' : 'Home measurements'}</p>
-              <h1>
+              <h1 id="service-title">
                 {title} <em>in Gurugram</em>
               </h1>
               <p>{intro}</p>
               {item && (
-                <div className="starting">
-                  From <strong>{price(item.basePrice)}</strong> <span>·</span>{' '}
+                <p className="starting">
+                  From{' '}
+                  <strong>
+                    <data value={item.basePrice}>{price(item.basePrice)}</data>
+                  </strong>{' '}
+                  <span>·</span>{' '}
                   {path.includes('fall-pico') ? 'Saree finishing' : 'Stitching with your fabric'}
-                </div>
+                </p>
               )}
               <div className="actions">
                 <EnquireButton item={item}>
@@ -179,14 +161,8 @@ export default function ServicePage({
             <div>
               <h3>{question}</h3>
               <p>{answer}</p>
-              <h3>
-                {item ? 'Can I book a home visit in Gurgaon?' : 'How do I get my finished outfit?'}
-              </h3>
-              <p>
-                {item
-                  ? 'Yes. Tell us your sector or neighbourhood when you enquire. We’ll confirm a time for measurements and fabric pickup, plus any visit or delivery charges.'
-                  : 'We arrange delivery in Gurugram. Try on your garment when it arrives and contact us if the fit needs attention. For an event, share your wear date when you book.'}
-              </p>
+              <h3>{followUp.question}</h3>
+              <p>{followUp.answer}</p>
             </div>
           </div>
         </section>

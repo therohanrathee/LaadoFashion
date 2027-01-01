@@ -1,35 +1,32 @@
 import { cache } from 'react'
 import { notFound } from 'next/navigation'
 import { fetchWomensCatalog } from '@/app/actions/catalog'
-import { servicePath, guideKey, group, photo, price } from '@/lib/garments'
-import { guides } from '@/lib/service-guides'
-import ServicePage, { serviceMetadata } from '@/components/home/ServicePage'
+import { servicePath, group, price } from '@/lib/garments'
+import { servicePages, pageMetadata } from '@/lib/public-pages'
+import ServicePage from '@/components/home/ServicePage'
 
 type Route = { params: Promise<{ slug: string }> }
 export const revalidate = 600
 export async function generateStaticParams() {
   const items = await fetchWomensCatalog(true)
-  return items.flatMap((item) => {
-    const path = servicePath(item.name)
-    return path ? [{ slug: path.split('/').pop()! }] : []
-  })
+  return servicePages(items).map(({ path }) => ({ slug: path.split('/').pop()! }))
 }
 const detail = cache(async (slug: string) => {
   const path = '/stitching/' + slug
   const items = await fetchWomensCatalog(true)
-  const item = items.find((i) => servicePath(i.name) === path)
-  if (!item || !guides[guideKey(item.name)]) notFound()
-  const [title, intro, fit, question, answer] = guides[guideKey(item.name)]
+  const page = servicePages(items).find((p) => p.path === path)
+  if (!page) notFound()
+  const { item } = page
   const affinity = (name: string) => (group(name) === group(item.name) ? 0 : 1)
   const related = items
     .filter((i) => i.id !== item.id && servicePath(i.name))
     .sort((a, b) => affinity(a.name) - affinity(b.name))
     .slice(0, 4)
-  return { path, title, intro, fit, question, answer, image: photo(item), item, related }
+  return { ...page, related }
 })
 export async function generateMetadata({ params }: Route) {
   const { title, item, path, image } = await detail((await params).slug)
-  return serviceMetadata(
+  return pageMetadata(
     title,
     title +
       ' in Gurugram from ' +

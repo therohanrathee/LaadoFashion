@@ -2,7 +2,12 @@ import Navbar from '@/components/home/Navbar'
 import Footer from '@/components/home/Footer'
 import Catalog from '@/components/home/Catalog'
 import { fetchWomensCatalog } from '../actions/catalog'
-export const metadata = { title: 'Women’s tailoring services', alternates: { canonical: '/womens' } }
+import { pageMetadata } from '@/lib/public-pages'
+export const metadata = pageMetadata(
+  'Women’s tailoring services',
+  'Browse blouse designs, salwar suits, lehengas, saree finishing and western wear. Compare stitching prices and request a fitting in Gurugram.',
+  '/womens',
+)
 export default async function Womens({
   searchParams,
 }: {

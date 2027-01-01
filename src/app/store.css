@@ -72,8 +72,7 @@
 .sectionhead,
 .cards h3,
 .legal,
-.filters,
-.rate {
+.filters {
   display: flex;
   align-items: center;
 }
@@ -284,8 +283,7 @@
   padding-block: clamp(55px, 5.6vw, 95px);
 }
 .sectionhead,
-.cards h3,
-.rate {
+.cards h3 {
   justify-content: space-between;
 }
 .sectionhead {
@@ -694,16 +692,43 @@
   font-size: 32px;
   margin: 24px 0 15px;
 }
-.rate {
-  border-top: 1px solid var(--line);
-  padding: 15px 0;
+.ratebox table {
   width: 100%;
   text-align: left;
-  gap: 14px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.ratebox th {
+  font-weight: 400;
+}
+.ratebox thead th {
+  color: var(--muted);
+  font-size: 12px;
+  padding-bottom: 8px;
+}
+.ratebox th + th,
+.ratebox td {
+  text-align: right;
+  padding-left: clamp(12px, 3vw, 32px);
+  white-space: nowrap;
+  width: 1%;
+}
+.ratebox thead th:last-child {
+  padding: 0;
+}
+.rate {
+  border-top: 1px solid var(--line);
   font-size: 15px;
 }
-.rate span {
-  margin-right: auto;
+.rate th,
+.rate td {
+  padding-block: 10px;
+}
+.rate th {
+  overflow-wrap: anywhere;
+}
+.rate data {
+  font-weight: 500;
 }
 .extras {
   padding: 30px;
@@ -1068,4 +1093,8 @@
 .store .quick:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.shopfoot .contact-email {
+  overflow-wrap: anywhere;
 }

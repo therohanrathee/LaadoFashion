@@ -1,7 +1,14 @@
 import Navbar from '@/components/home/Navbar'
 import Footer from '@/components/home/Footer'
 import RequestForm from '@/components/ui/RequestForm'
-export const metadata = { title: 'Bulk stitching orders', alternates: { canonical: '/bulk-order' } }
+import { bulkIntro } from '@/lib/service-guides'
+import { contactEmail } from '@/lib/site'
+import { pageMetadata } from '@/lib/public-pages'
+export const metadata = pageMetadata(
+  'Bulk stitching orders',
+  'Request a quote for matching wedding outfits or women’s uniforms in Gurugram. Share your quantities, fabric and timeline with Laado Fashion & Boutique.',
+  '/bulk-order',
+)
 export default function BulkOrder() {
   return (
     <>
@@ -11,12 +18,9 @@ export default function BulkOrder() {
           <div>
             <p className="kicker">Group tailoring</p>
             <h1>Bulk orders</h1>
-            <p>
-              Planning matching outfits for a wedding or uniforms for your team? Share your quantities,
-              fabric and timeline for a personalised quote.
-            </p>
-            <a className="textlink" href="mailto:contact@laadoboutique.in">
-              contact@laadoboutique.in
+            <p>{bulkIntro}</p>
+            <a className="textlink" href={'mailto:' + contactEmail}>
+              {contactEmail}
             </a>
           </div>
           <RequestForm bulk />

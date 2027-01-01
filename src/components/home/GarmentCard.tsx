@@ -44,7 +44,7 @@ export default function GarmentCard({ item }: { item: CatalogItem }) {
         </EnquireButton>
       )}
       <p>
-        From {price(item.basePrice)}{' '}
+        From <data value={item.basePrice}>{price(item.basePrice)}</data>{' '}
         {item.originalPrice && item.originalPrice > item.basePrice ? (
           <s>{price(item.originalPrice)}</s>
         ) : null}

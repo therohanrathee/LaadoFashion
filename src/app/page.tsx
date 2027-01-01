@@ -4,13 +4,13 @@ import { ArrowRight, House, Scissors, Truck, Timer, MapPin } from 'lucide-react'
 import Navbar from '@/components/home/Navbar'
 import Footer from '@/components/home/Footer'
 import EnquireButton from '@/components/ui/EnquireButton'
-import { fetchWomensCatalog } from './actions/catalog'
+import { type CatalogItem, fetchWomensCatalog } from './actions/catalog'
 import { label, visitPath } from '@/lib/garments'
 import ServicesCarousel from '@/components/home/ServicesCarousel'
 import Testimonials from '@/components/home/Testimonials'
-import { Suspense } from 'react'
+import { alternates } from '@/lib/public-pages'
 
-export const metadata = { alternates: { canonical: '/' } }
+export const metadata = { alternates: alternates('/') }
 const highlights = [
   [House, 'Home measurements', 'At your convenience'],
   [Scissors, 'Custom stitching', 'Made to your fit'],
@@ -31,8 +31,7 @@ const steps = [
     'We stitch your garment and deliver it to you. Let us know if the fit needs a minor adjustment.',
   ],
 ]
-async function Collections() {
-  const items = await fetchWomensCatalog()
+function Collections({ items }: { items: CatalogItem[] }) {
   if (!items.length)
     return (
       <div className="empty">
@@ -48,7 +47,10 @@ async function Collections() {
   }
   return <ServicesCarousel items={[...items].sort((a, b) => rank(a.name) - rank(b.name))} />
 }
-export default function Home() {
+export default async function Home() {
+  // Resolve the catalogue before rendering. A streamed Suspense segment is hidden
+  // until React runs, so text-only readers would only see the loading message.
+  const items = await fetchWomensCatalog(true)
   return (
     <>
       <Navbar />
@@ -83,8 +85,8 @@ export default function Home() {
               <em>at your doorstep.</em>
             </h1>
             <p className="intro">
-              Custom stitching for blouses, suits, lehengas and dresses, with measurements, pickup
-              and delivery at home.
+              Laado Fashion &amp; Boutique stitches blouses, suits, lehengas and dresses in
+              Gurugram, with home measurements, fabric pickup and delivery.
             </p>
             <div className="actions">
               <EnquireButton />
@@ -121,9 +123,7 @@ export default function Home() {
               All services <ArrowRight size={18} />
             </Link>
           </div>
-          <Suspense fallback={<div className="loading">Loading stitching prices…</div>}>
-            <Collections />
-          </Suspense>
+          <Collections items={items} />
         </section>
         <section id="process" className="tint">
           <div className="wrap section split">

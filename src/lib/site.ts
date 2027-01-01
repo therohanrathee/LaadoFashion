@@ -10,3 +10,6 @@ export function mobile(input: string) {
   const digits = input.replace(/[ ()-]/g, '').replace(/^(?:\+?91|0)(?=\d{10}$)/, '')
   return /^[6-9]\d{9}$/.test(digits) ? digits : ''
 }
+
+export const businessName = 'Laado Fashion & Boutique'
+export const contactEmail = 'contact@laadoboutique.in'

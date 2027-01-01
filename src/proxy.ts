@@ -3,13 +3,17 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 export async function proxy(request: NextRequest) {
   const path = request.nextUrl.pathname
+  if (path.startsWith('/read/')) return new NextResponse(null, { status: 404 })
   if (
     path.startsWith('/stitching/') ||
+    /^\/[a-z0-9-]+\.md$/.test(path) ||
     [
       '/',
       '/doorstep-tailoring-gurugram',
       '/sw.js',
       '/robots.txt',
+      '/llms.txt',
+      '/llms-full.txt',
       '/sitemap.xml',
       '/privacy-policy',
       '/terms-and-conditions',

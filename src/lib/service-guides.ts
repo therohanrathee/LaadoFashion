@@ -166,3 +166,30 @@ export const guides: Record<string, Guide> = {
     'Cotton can give the same cut more structure. We’ll check the drape of your fabric and suggest changes to gathers or flare if the reference uses a much softer cloth.',
   ],
 }
+
+export const doorstep = {
+  title: 'Doorstep tailoring',
+  image: '/images/laado/tailor.webp',
+  intro:
+    'Have a blouse, kurta, suit or dress made without a separate trip to the boutique. We take measurements at home in Gurugram, discuss the design and collect your fabric.',
+  fit: 'Keep your fabric, a photo of the design and a garment that fits well together. For a suit, include the dupatta and bottom fabric. For a floor-length outfit, have your shoes ready. We’ll discuss the cut and confirm the quote before collecting your pieces.',
+  question: 'Can I request measurements for more than one person?',
+  answer:
+    'Tell us how many people need fittings and which garments each person wants stitched. We’ll check how much time to set aside. For coordinated outfits, have each person’s fabric and design references ready separately.',
+}
+export const homeVisit = {
+  question: 'Can I book a home visit in Gurgaon?',
+  answer:
+    'Yes, subject to availability in your area. Tell us your sector or neighbourhood when you enquire. We’ll confirm a time for measurements and fabric pickup, plus any visit or delivery charges.',
+}
+export const delivery = {
+  question: 'How do I get my finished outfit?',
+  answer:
+    'We arrange delivery in Gurugram. Try on your garment when it arrives and contact us if the fit needs attention. For an event, share your wear date when you book.',
+}
+export const bulkIntro =
+  'Planning matching outfits for a wedding or uniforms for your team? Share your quantities, fabric and timeline for a personalised quote.'
+export const priceNote =
+  'These starting prices cover stitching with your own fabric. We confirm the final quote after discussing the design and finishing.'
+export const extrasNote =
+  'Lining, padded cups, can-can and tassels cost extra. Ask about 48-hour delivery for select garments. We’ll confirm your quote and timing before stitching.'

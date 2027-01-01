@@ -16,9 +16,18 @@ function finish(error: { code?: string } | null, catalog = false) {
     }
   if (catalog) {
     updateTag('public-garments')
-    for (const path of ['/', '/rate-list', '/womens', visitPath, '/sitemap.xml'])
+    for (const path of [
+      '/',
+      '/rate-list',
+      '/womens',
+      visitPath,
+      '/sitemap.xml',
+      '/llms.txt',
+      '/llms-full.txt',
+    ])
       revalidatePath(path)
     revalidatePath('/stitching/[slug]', 'page')
+    revalidatePath('/read/[...parts]', 'page')
   }
   revalidatePath('/dashboard')
   return { success: true }

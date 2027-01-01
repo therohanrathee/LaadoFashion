@@ -1,7 +1,7 @@
 import { visitPath } from '@/lib/garments'
 import Link from 'next/link'
 import Image from 'next/image'
-import { phones, hours, address, mapsUrl, dial } from '@/lib/site'
+import { phones, hours, address, mapsUrl, dial, contactEmail } from '@/lib/site'
 import { ArrowUpRight } from 'lucide-react'
 export default function Footer() {
   return (
@@ -30,6 +30,9 @@ export default function Footer() {
               </a>
             ))}
             <p>Daily · {hours}</p>
+            <a className="contact-email" href={'mailto:' + contactEmail}>
+              {contactEmail}
+            </a>
           </div>
           <div>
             <h3>Quick links</h3>

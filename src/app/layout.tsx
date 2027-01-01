@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import './store.css'
-import { siteUrl, phones, address, mapsUrl } from '@/lib/site'
+import { siteUrl, phones, address, mapsUrl, businessName, contactEmail } from '@/lib/site'
 import { EnquiryProvider } from '@/context/EnquiryContext'
 import EnquiryDrawer from '@/components/ui/EnquiryDrawer'
 
@@ -30,19 +30,6 @@ export const metadata: Metadata = {
     default: title,
   },
   description,
-  keywords: [
-    'Laado Fashion & Boutique',
-    'ladies tailor in Gurugram',
-    "women's tailoring in Gurgaon",
-    'doorstep tailoring in Gurugram',
-    'blouse stitching near me',
-    'bridal blouse stitching',
-    'salwar suit stitching',
-    'Anarkali suit stitching',
-    'lehenga stitching',
-    'western dress stitching',
-  ],
-
   openGraph: {
     title,
     description,
@@ -86,34 +73,51 @@ export default function RootLayout({
   // JSON-LD Structured Data for LocalBusiness
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'Laado Fashion & Boutique',
-    image: siteUrl + previewImage,
-    '@id': siteUrl,
-    url: siteUrl,
-    telephone: phones.map((n) => n.replaceAll(' ', '')),
-    hasMap: mapsUrl,
-    areaServed: { '@type': 'City', name: 'Gurugram', alternateName: 'Gurgaon' },
-    priceRange: '₹₹',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: address.split(', Gurugram')[0],
-      postalCode: '122006',
-      addressLocality: 'Gurugram',
-      addressRegion: 'Haryana',
-      addressCountry: 'IN',
-    },
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '09:00',
-      closes: '20:00',
-    },
+    '@graph': [
+      {
+        '@type': 'LocalBusiness',
+        name: businessName,
+        description,
+        email: contactEmail,
+        logo: siteUrl + '/images/laado/logo.svg',
+        currenciesAccepted: 'INR',
+        image: siteUrl + previewImage,
+        '@id': siteUrl,
+        url: siteUrl,
+        telephone: phones.map((n) => n.replaceAll(' ', '')),
+        hasMap: mapsUrl,
+        areaServed: { '@type': 'City', name: 'Gurugram', alternateName: 'Gurgaon' },
+        priceRange: '₹₹',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: address.split(', Gurugram')[0],
+          postalCode: '122006',
+          addressLocality: 'Gurugram',
+          addressRegion: 'Haryana',
+          addressCountry: 'IN',
+        },
+        openingHoursSpecification: {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+          opens: '09:00',
+          closes: '20:00',
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': siteUrl + '/#website',
+        name: businessName,
+        url: siteUrl + '/',
+        inLanguage: 'en-IN',
+        publisher: { '@id': siteUrl },
+      },
+    ],
   }
 
   return (
-    <html lang="en" className="h-full antialiased overflow-x-hidden">
+    <html lang="en-IN" className="h-full antialiased overflow-x-hidden">
       <head>
+        <link rel="describedby" type="text/plain" href="/llms.txt" />
         <script
           id="local-business-schema"
           type="application/ld+json"
