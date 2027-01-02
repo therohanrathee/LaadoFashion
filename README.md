@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Laado Fashion & Boutique
 
-## Getting Started
+[Women’s tailoring in Gurugram](https://www.laadoboutique.in) · [Final brand kit](brand/README.md)
 
-First, run the development server:
+## Project files
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- [src](src/) contains the Next.js storefront, service guides and staff dashboard.
+- [public](public/) contains web images, licensed fonts, icons and the service worker.
+- [brand](brand/) contains the approved logo files, channel art, colour palette and blank print materials.
+- [supabase](supabase/) contains the database migrations, numbered queries and read-only checks.
+- [tests](tests/) covers the studio directory, public service pages, pricing and crawler access.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Use Node.js 22 and run `npm ci`. Set the local environment variables for Supabase, Resend, Turnstile and web push in `.env.local`. Keep deployment credentials in the hosting provider’s environment settings. Only variables intended for browsers should use the `NEXT_PUBLIC_` prefix.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run `npm run dev` and open [localhost:3000](http://localhost:3000).
 
-## Learn More
+## Checks
 
-To learn more about Next.js, take a look at the following resources:
+Run `npm run lint`, `npx tsx --test tests/studio.test.ts` and `npm run build`. The build uses the public Supabase catalogue. Start the production build with `npm start`, then run `node --test tests/crawl.test.mjs` in another terminal.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before publishing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Review `git diff --cached --name-status` before committing. Keep customer records, completed measurement forms, private keys, exports and drafts outside the published folders. The brand kit and the source code are public.
