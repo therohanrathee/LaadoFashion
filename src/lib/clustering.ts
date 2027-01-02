@@ -24,7 +24,7 @@ export function kMeansClustering(orders: OrderPoint[], k: number, maxIterations 
   }
 
   // 1. Initialize K centroids randomly from the points
-  let centroids: Point[] = [];
+  const centroids: Point[] = [];
   const shuffled = [...orders].sort(() => 0.5 - Math.random());
   for (let i = 0; i < k; i++) {
     centroids.push({ lat: shuffled[i].lat, lng: shuffled[i].lng });

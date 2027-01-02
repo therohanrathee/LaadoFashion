@@ -1,0 +1,9 @@
+# Never normalize embedded image data, print files or colour swatches.
+*.pdf binary
+*.ase binary
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary
+*.woff2 binary

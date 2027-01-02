@@ -22,16 +22,76 @@
 
 # misc
 .DS_Store
-*.pem
+__pycache__/
+.venv/
 
 # debug
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Local configuration, credentials and signing keys
 .env*
+*.env
+*.env.*
+.npmrc
+.netrc
+.git-credentials
+.secrets/
+secrets/
+.credentials/
+credentials/
+credentials.*
+*-credentials.json
+client_secret*.json
+service-account*.json
+serviceAccount*.json
+secret.*
+secrets.*
+*.secret
+*.secrets
+.token*
+token.*
+tokens.*
+*.token
+*.key
+*.pem
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+
+# Supabase CLI state, database snapshots and local exports
+/supabase/.temp/
+/supabase/.branches/
+/supabase/backups/
+/supabase/dumps/
+/supabase/seed.sql
+/backups/
+/exports/
+/output/
+*.dump
+*.sql.gz
+*.sqlite*
+*.db
+*.bak
+/dump*.sql
+/backup*.sql
+
+# Keep design experiments out of the published kit
+/brand/*
+!/brand/README.md
+!/brand/01 Full colour/
+!/brand/02 Transparent/
+!/brand/03 Monochrome/
+!/brand/04 Channel art/
+!/brand/05 Colour palette/
+!/brand/06 Print/
 
 # vercel
 .vercel
@@ -44,4 +104,19 @@ next-env.d.ts
 agents.md
 AGENTS.md
 claude.md
+CLAUDE.md
 venv/
+
+# AI Agent Scripts
+*.py
+add_source_column.js
+get_items.js
+get_reviews.py
+check_categories.js
+create_bucket.js
+migrate_images.js
+test_db.js
+test_lead.js
+test_upload.js
+query_leads.js
+query_leads_rest.js

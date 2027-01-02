@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { updateOrderStatus } from '@/app/actions/runner'
+import type { Piece } from '@/lib/studio'
 import Image from 'next/image'
 
 type Order = {
@@ -11,7 +12,7 @@ type Order = {
   total_amount: number
   location_lat: number | null
   location_lng: number | null
-  cart_items: any[]
+  cart_items: Array<Piece & { cartItemId?: string; image?: string }>
   customer: {
     full_name: string
     phone: string
@@ -56,7 +57,7 @@ export default function RunnerPortal({ orders }: { orders: Order[] }) {
             <span className="text-2xl">☕️</span>
           </div>
           <p className="text-gray-500 dark:text-gray-400 font-medium">No tasks right now.</p>
-          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">Take a break, you'll be notified when new orders are clustered.</p>
+          <p className="text-sm text-gray-400 dark:text-gray-500 mt-1">Take a break, you&apos;ll be notified when new orders are clustered.</p>
         </div>
       ) : (
         <div className="space-y-5 px-4">
@@ -85,7 +86,7 @@ export default function RunnerPortal({ orders }: { orders: Order[] }) {
               <div className="p-4 bg-white dark:bg-[#141414]">
                 <h4 className="text-xs uppercase font-bold text-gray-400 mb-3 tracking-wider">Order Items</h4>
                 <div className="space-y-3">
-                  {order.cart_items?.map((item: any) => (
+                  {order.cart_items?.map(item => (
                     <div key={item.cartItemId} className="flex items-center gap-3">
                       <div className="w-12 h-12 relative rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
                         {item.image ? (
@@ -98,7 +99,7 @@ export default function RunnerPortal({ orders }: { orders: Order[] }) {
                         <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate">{item.name}</p>
                         {item.addons && item.addons.length > 0 && (
                           <p className="text-xs text-gray-500 truncate">
-                            +{item.addons.map((a: any) => a.name).join(', ')}
+                            +{item.addons.map(a => a.name).join(', ')}
                           </p>
                         )}
                       </div>

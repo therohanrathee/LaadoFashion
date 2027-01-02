@@ -1,7 +1,6 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
-import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 
@@ -64,7 +63,7 @@ export async function checkEmailFlow(email: string) {
 
 export async function verifyOtp(email: string, token: string) {
   const supabase = await createClient()
-  const { data, error } = await supabase.auth.verifyOtp({
+  const { error } = await supabase.auth.verifyOtp({
     email,
     token,
     type: 'email',
@@ -77,7 +76,7 @@ export async function verifyOtp(email: string, token: string) {
 
 export async function loginWithPassword(email: string, password: string) {
   const supabase = await createClient()
-  const { data, error } = await supabase.auth.signInWithPassword({
+  const { error } = await supabase.auth.signInWithPassword({
     email,
     password,
   })
